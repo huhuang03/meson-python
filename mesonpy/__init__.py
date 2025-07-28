@@ -846,6 +846,8 @@ class Project():
             (arg.split('=', 1)[1] for arg in self._meson_args['setup'] if arg.startswith('--cross-file=')),
             None  # 如果没有匹配项则返回 None
         )
+        if not cross_file_value:
+            return None
         cross_file = pathlib.Path(cross_file_value)
         if cross_file.is_file():
             config = configparser.ConfigParser()
